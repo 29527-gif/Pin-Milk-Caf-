@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pin Milk Café (ปิ่น มิลค์ คาเฟ่) | คาเฟ่นมสดโฮมเมดแสนอบอุ่น</title>
+    <!-- โหลด Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- โหลด Google Fonts: Mali และ Prompt สำหรับภาษาไทยที่น่ารักและอ่านง่าย -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- โหลด Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'mali': ['"Mali"', 'cursive'],
+                        'prompt': ['"Prompt"', 'sans-serif'],
+                    },
+                    colors: {
+                        'milk-cream': '#FFFDF7',
+                        'milk-latte': '#F7EFE2',
+                        'pastel-pink': '#FFD6E0',
+                        'pastel-pink-dark': '#FF9EB5',
+                        'pastel-blue': '#D4F1F9',
+                        'pastel-blue-dark': '#8ED8EB',
+                        'caramel': '#8C583A',
+                        'caramel-light': '#B87D56',
+                        'choco': '#4A2E1B',
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'wiggle': 'wiggle 2s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* สไตล์เพิ่มเติมสำหรับตกแต่งลายจุดและคลื่นนม */
+        body {
+            background-color: #FFFDF7;
+            color: #4A2E1B;
+            font-family: 'Prompt', sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-cute {
+            font-family: 'Mali', cursive;
+        }
+        .polka-bg {
+            background-image: radial-gradient(#FFD6E0 2px, transparent 2px);
+            background-size: 24px 24px;
+        }
+        /* ซ่อน Scrollbar ของแถบหมวดหมู่แต่ยังเลื่อนได้ */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pastel-pink selection:text-choco">
+
+    <!-- 1. Header / Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-milk-cream/90 backdrop-blur-md border-b-2 border-pastel-pink/50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- โลโก้ร้าน Pin Milk Café -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 bg-pastel-pink rounded-2xl flex items-center justify-center shadow-inner border-2 border-white group-hover:scale-105 transition-transform">
+                        <!-- SVG โลโก้ขวดนมติดเข็มกลัดหัวใจ -->
+                        <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- ฝาขวดนม -->
+                            <rect x="22" y="6" width="20" height="8" rx="4" fill="#8ED8EB" stroke="#4A2E1B" stroke-width="3"/>
+                            <!-- ตัวขวดนม -->
+                            <path d="M18 22C18 17.5817 21.5817 14 26 14H38C42.4183 14 46 17.5817 46 22V50C46 54.4183 42.4183 58 38 58H26C21.5817 58 18 54.4183 18 50V22Z" fill="#FFFFFF" stroke="#4A2E1B" stroke-width="3"/>
+                            <!-- น้ำนมด้านใน -->
+                            <path d="M20 32C24 30 28 34 32 32C36 30 40 34 44 32V50C44 53.3137 41.3137 56 38 56H26C22.6863 56 20 53.3137 20 50V32Z" fill="#F7EFE2"/>
+                            <!-- เข็มกลัดหัวใจ (Pin) -->
+                            <path d="M32 45C32 45 25 40.5 25 36.5C25 34.5 26.5 33 28.5 33C29.8 33 31 33.8 32 35C33 33.8 34.2 33 35.5 33C37.5 33 39 34.5 39 36.5C39 40.5 32 45 32 45Z" fill="#FF9EB5" stroke="#4A2E1B" stroke-width="2"/>
+                            <!-- หน้าตายิ้มแย้ม -->
+                            <circle cx="27" cy="24" r="1.5" fill="#4A2E1B"/>
+                            <circle cx="37" cy="24" r="1.5" fill="#4A2E1B"/>
+                            <path d="M30 26C31 27.5 33 27.5 34 26" stroke="#4A2E1B" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-cute font-bold text-xl sm:text-2xl text-choco tracking-tight block leading-none">Pin Milk Café</span>
+                        <span class="text-xs text-caramel font-medium">ปิ่น มิลค์ คาเฟ่ • นมสดโฮมเมด</span>
+                    </div>
+                </a>
+
+                <!-- เมนูนำทาง (Desktop) -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-choco hover:text-pastel-pink-dark font-medium transition-colors">หน้าแรก</a>
+                    <a href="#menu" class="text-choco hover:text-pastel-pink-dark font-medium transition-colors">เมนูแนะนำ</a>
+                    <a href="#story" class="text-choco hover:text-pastel-pink-dark font-medium transition-colors">เรื่องราว & มาสคอต</a>
+                    <a href="#contact" class="text-choco hover:text-pastel-pink-dark font-medium transition-colors">จองโต๊ะ & ติดต่อ</a>
+                </nav>
+
+                <!-- ปุ่มตะกร้าสินค้า และ ปุ่มเมนูมือถือ -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCart()" class="relative bg-pastel-pink hover:bg-pastel-pink-dark text-choco font-semibold px-4 py-2.5 rounded-full flex items-center gap-2 shadow-sm transition-all active:scale-95 border-2 border-white">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span class="hidden sm:inline">ตะกร้าของฉัน</span>
+                        <span id="cart-badge" class="bg-choco text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- ปุ่มเปิดเมนูบนมือถือ -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-2xl bg-milk-latte text-choco hover:bg-pastel-blue transition-colors">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- เมนูนำทาง (Mobile Dropdown) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-milk-cream border-b-2 border-pastel-pink px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl text-choco font-medium hover:bg-pastel-pink/30">🏠 หน้าแรก</a>
+            <a href="#menu" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl text-choco font-medium hover:bg-pastel-pink/30">🥛 เมนูแนะนำ</a>
+            <a href="#story" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl text-choco font-medium hover:bg-pastel-pink/30">🐮 เรื่องราว & มาสคอต</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl text-choco font-medium hover:bg-pastel-pink/30">📍 จองโต๊ะ & ติดต่อ</a>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section id="home" class="relative polka-bg pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
+        <!-- วงกลมตกแต่งพื้นหลัง -->
+        <div class="absolute -top-20 -left-20 w-72 h-72 bg-pastel-blue/40 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-40 -right-20 w-80 h-80 bg-pastel-pink/50 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- ข้อความแนะนำร้าน (ซ้าย) -->
+                <div class="lg:col-span-6 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-white/90 border-2 border-pastel-blue px-4 py-1.5 rounded-full shadow-sm">
+                        <span class="text-lg">✨</span>
+                        <span class="text-sm font-semibold text-caramel">นมสดแท้ 100% ส่งตรงจากฟาร์มทุกเช้า</span>
+                    </div>
+
+                    <h1 class="font-cute text-4xl sm:text-5xl lg:text-6xl font-bold text-choco leading-tight">
+                        เติมความสุขทุกคำ<br>
+                        กับความละมุนที่<br>
+                        <span class="text-pastel-pink-dark underline decoration-wavy decoration-pastel-blue-dark underline-offset-8">Pin Milk Café</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-caramel max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        คาเฟ่นมสดโฮมเมดและขนมปังปิ้งเตาถ่านสูตรพิเศษ ในบรรยากาศอบอุ่นเหมือนนั่งเล่นบ้านเพื่อน พร้อมต้อนรับทุกคนด้วยรอยยิ้มและกลิ่นหอมกรุ่นของนมสดตุ๋นคาราเมล
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#menu" class="w-full sm:w-auto bg-choco hover:bg-caramel text-white font-semibold px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 text-lg active:scale-95">
+                            <span>สั่งเมนูความอร่อย</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#contact" class="w-full sm:w-auto bg-white hover:bg-pastel-blue/30 text-choco border-2 border-choco/20 font-semibold px-8 py-4 rounded-full transition-all flex items-center justify-center gap-2 text-lg">
+                            <i data-lucide="calendar-heart" class="w-5 h-5 text-pastel-pink-dark"></i>
+                            <span>จองโต๊ะล่วงหน้า</span>
+                        </a>
+                    </div>
+
+                    <!-- จุดเด่นเล็กๆ -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-caramel/15 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-cute font-bold text-2xl text-choco">100%</p>
+                            <p class="text-xs text-caramel">นมโคแท้ไม่ผสมผง</p>
+                        </div>
+                        <div>
+                            <p class="font-cute font-bold text-2xl text-choco">โฮมเมด</p>
+                            <p class="text-xs text-caramel">สังขยาและซอสทำเอง</p>
+                        </div>
+                        <div>
+                            <p class="font-cute font-bold text-2xl text-choco">4.9 ★</p>
+                            <p class="text-xs text-caramel">รีวิวความประทับใจ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ภาพประกอบมาสคอตและบรรยากาศร้าน (ขวา) -->
+                <div class="lg:col-span-6 flex justify-center">
+                    <div class="relative w-full max-w-md">
+                        <!-- การ์ดกรอบรูปน่ารัก -->
+                        <div class="bg-white p-6 sm:p-8 rounded-[2.5rem] shadow-xl border-4 border-pastel-pink relative">
+                            <!-- เข็มกลัดตกแต่งมุมบน -->
+                            <div class="absolute -top-5 -right-5 bg-pastel-blue border-4 border-white w-16 h-16 rounded-full flex items-center justify-center shadow-md animate-wiggle">
+                                <span class="font-cute font-bold text-choco text-sm text-center leading-tight">Fresh<br>Milk!</span>
+                            </div>
+
+                            <!-- ภาพวาด SVG มาสคอต "น้องปิ่น" และเพื่อนวัวน้อย -->
+                            <div class="bg-gradient-to-b from-pastel-blue/40 to-milk-latte rounded-[2rem] p-6 flex flex-col items-center justify-center relative overflow-hidden">
+                                <svg class="w-64 h-64 sm:w-72 sm:h-72 animate-float" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- เงาใต้ตัวมาสคอต -->
+                                    <ellipse cx="150" cy="270" rx="85" ry="14" fill="#E6D5C1"/>
+                                    
+                                    <!-- หูวัวน้อยด้านหลัง -->
+                                    <path d="M75 115C55 105 45 125 65 135" fill="#FFFFFF" stroke="#4A2E1B" stroke-width="5" stroke-linecap="round"/>
+                                    <path d="M225 115C245 105 255 125 235 135" fill="#FFFFFF" stroke="#4A2E1B" stroke-width="5" stroke-linecap="round"/>
+                                    <!-- เขาวัวน้อย -->
+                                    <path d="M110 75C105 55 90 60 98 80" fill="#F7EFE2" stroke="#4A2E1B" stroke-width="5" stroke-linecap="round"/>
+                                    <path d="M190 75C195 55 210 60 202 80" fill="#F7EFE2" stroke="#4A2E1B" stroke-width="5" stroke-linecap="round"/>
+
+                                    <!-- ตัวขวดนมน้องปิ่น -->
+                                    <rect x="112" y="36" width="76" height="28" rx="14" fill="#FF9EB5" stroke="#4A2E1B" stroke-width="5"/>
+                                    <path d="M122 44H178" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+                                    
+                                    <path d="M90 105C90 82.9086 107.909 65 130 65H170C192.091 65 210 82.9086 210 105V225C210 244.33 194.33 260 175 260H125C105.67 260 90 244.33 90 225V105Z" fill="#FFFFFF" stroke="#4A2E1B" stroke-width="5"/>
+                                    
+                                    <!-- ลายจุดวัวสีน้ำตาลคาราเมล -->
+                                    <path d="M92 175C108 175 115 190 105 205C98 215 92 210 92 210V175Z" fill="#B87D56"/>
+                                    <path d="M208 130C192 135 188 152 200 162C205 166 208 162 208 162V130Z" fill="#B87D56"/>
+
+                                    <!-- คลื่นน้ำนมด้านล่าง -->
+                                    <path d="M93 200C115 190 135 210 155 200C175 190 192 208 207 200V225C207 242.673 192.673 257 175 257H125C107.327 257 93 242.673 93 225V200Z" fill="#F7EFE2"/>
+
+                                    <!-- ใบหน้าสุดคิวท์ -->
+                                    <circle cx="128" cy="135" r="7" fill="#4A2E1B"/>
+                                    <circle cx="130" cy="133" r="2.5" fill="#FFFFFF"/>
+                                    <circle cx="172" cy="135" r="7" fill="#4A2E1B"/>
+                                    <circle cx="174" cy="133" r="2.5" fill="#FFFFFF"/>
+                                    
+                                    <!-- แก้มชมพู -->
+                                    <ellipse cx="114" cy="148" rx="10" ry="6" fill="#FFD6E0"/>
+                                    <ellipse cx="186" cy="148" rx="10" ry="6" fill="#FFD6E0"/>
+                                    
+                                    <!-- ปากยิ้ม -->
+                                    <path d="M142 146C146 153 154 153 158 146" stroke="#4A2E1B" stroke-width="4.5" stroke-linecap="round"/>
+
+                                    <!-- แขนป้อมๆ ถือแก้วนม -->
+                                    <path d="M90 160C70 165 70 190 92 192" stroke="#4A2E1B" stroke-width="5" stroke-linecap="round"/>
+                                    <path d="M210 160C230 165 230 190 208 192" stroke="#4A2E1B" stroke-width="5" stroke-linecap="round"/>
+
+                                    <!-- เข็มกลัดหัวใจซิกเนเจอร์ (Pin) ตรงอก -->
+                                    <g transform="translate(132, 172)">
+                                        <path d="M18 32C18 32 2 21.5 2 11.5C2 6.5 6 2.5 11 2.5C14.2 2.5 17 4.2 18 6.8C19 4.2 21.8 2.5 25 2.5C30 2.5 34 6.5 34 11.5C34 21.5 18 32 18 32Z" fill="#FF9EB5" stroke="#4A2E1B" stroke-width="3.5"/>
+                                        <path d="M9 9C9 7.5 10.5 6.5 12 6.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                                    </g>
+                                </svg>
+
+                                <div class="bg-white/90 backdrop-blur px-5 py-2 rounded-2xl shadow-sm border border-pastel-pink mt-2 text-center">
+                                    <p class="font-cute font-bold text-choco text-base">"สวัสดีฮะ! น้องปิ่นพร้อมเสิร์ฟนมสดอุ่นๆ แล้วครับ"</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- เส้นคลื่นคั่น Section -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+            <svg class="relative block w-full h-10 sm:h-16" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,119.83,192.19,103.52,236.4,91.77,277.6,70.25,321.39,56.44Z" fill="#FFFFFF"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- 3. เมนูแนะนำ (Signature Menu) & ระบบตะกร้าสินค้า -->
+    <section id="menu" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- หัวข้อ Section -->
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span class="inline-block bg-pastel-pink/50 text-choco font-semibold px-4 py-1 rounded-full text-sm">Signature Menu</span>
+                <h2 class="font-cute text-3xl sm:text-4xl font-bold text-choco">เมนูความอร่อยประจำร้าน</h2>
+                <p class="text-caramel">คัดสรรวัตถุดิบคุณภาพดี ปรุงสดใหม่แก้วต่อแก้ว สามารถกดเพิ่มลงตะกร้าเพื่อคำนวณราคาและสั่งล่วงหน้าได้เลย!</p>
+            </div>
+
+            <!-- ปุ่มเลือกหมวดหมู่เมนู -->
+            <div class="flex items-center justify-start sm:justify-center gap-3 overflow-x-auto no-scrollbar pb-4 mb-8">
+                <button onclick="filterMenu('all')" data-cat="all" class="cat-btn active bg-choco text-white font-medium px-6 py-2.5 rounded-full whitespace-nowrap transition-all shadow-sm">
+                    ทั้งหมด (8)
+                </button>
+                <button onclick="filterMenu('milk')" data-cat="milk" class="cat-btn bg-milk-latte hover:bg-pastel-pink/50 text-choco font-medium px-6 py-2.5 rounded-full whitespace-nowrap transition-all">
+                    🥛 นมสดโฮมเมด
+                </button>
+                <button onclick="filterMenu('toast')" data-cat="toast" class="cat-btn bg-milk-latte hover:bg-pastel-pink/50 text-choco font-medium px-6 py-2.5 rounded-full whitespace-nowrap transition-all">
+                    🍞 ขนมปังปิ้งเตาถ่าน
+                </button>
+                <button onclick="filterMenu('dessert')" data-cat="dessert" class="cat-btn bg-milk-latte hover:bg-pastel-pink/50 text-choco font-medium px-6 py-2.5 rounded-full whitespace-nowrap transition-all">
+                    🍧 บิงซู & ของหวาน
+                </button>
+            </div>
+
+            <!-- Grid แสดงรายการเมนู -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                <!-- รายการเมนูจะถูกสร้างด้วย JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ส่วนแนะนำคาแรกเตอร์และเรื่องราวของร้าน (Our Story & Mascot) -->
+    <section id="story" class="py-16 sm:py-24 bg-milk-latte relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-[3rem] p-8 sm:p-12 lg:p-16 shadow-xl border-4 border-pastel-blue/60">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    
+                    <!-- คาแรกเตอร์การ์ด -->
+                    <div class="lg:col-span-5 flex flex-col items-center">
+                        <div class="w-full max-w-sm bg-gradient-to-tr from-pastel-pink/40 via-milk-cream to-pastel-blue/40 rounded-[2.5rem] p-8 border-2 border-dashed border-caramel/30 text-center">
+                            <div class="w-36 h-36 mx-auto bg-white rounded-full shadow-md flex items-center justify-center mb-4 border-4 border-pastel-pink">
+                                <span class="text-7xl">🐮</span>
+                            </div>
+                            <h3 class="font-cute text-2xl font-bold text-choco">น้องปิ่น (Nong Pin)</h3>
+                            <p class="text-sm text-pastel-pink-dark font-semibold mb-3">มาสคอตประจำร้าน Pin Milk Café</p>
+                            <div class="bg-white/80 rounded-2xl p-4 text-sm text-caramel space-y-1.5 text-left">
+                                <p><strong>🎂 วันเกิด:</strong> 1 มิถุนายน (วันดื่มนมโลก)</p>
+                                <p><strong>💖 ของโปรด:</strong> นมสดตุ๋นคาราเมล & ขนมปังสังขยา</p>
+                                <p><strong>📌 เอกลักษณ์:</strong> พกเข็มกลัดรูปหัวใจสีชมพูติดตัวเสมอ เพื่อส่งต่อความรักให้ลูกค้าทุกคน</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- เรื่องราวของร้าน -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 bg-pastel-blue/50 px-4 py-1.5 rounded-full text-choco font-semibold text-sm">
+                            <span>🏡 Our Story</span>
+                        </div>
+                        <h2 class="font-cute text-3xl sm:text-4xl font-bold text-choco leading-snug">
+                            จุดเริ่มต้นเล็กๆ จากความหลงใหลในกลิ่นหอมของนมสดแท้
+                        </h2>
+                        <p class="text-caramel leading-relaxed">
+                            <strong>Pin Milk Café (ปิ่น มิลค์ คาเฟ่)</strong> เกิดขึ้นจากความตั้งใจที่อยากให้ทุกคนได้ดื่มนมสดคุณภาพดี รสชาติเข้มข้น หวานมันกำลังดี เหมือนได้ย้อนวัยกลับไปนั่งทานนมกับขนมปังปิ้งหลังเลิกเรียน
+                        </p>
+                        <p class="text-caramel leading-relaxed">
+                            คำว่า <strong>"Pin" (เข็มกลัด)</strong> สื่อถึงการปักหมุดความทรงจำดีๆ และความอบอุ่นที่เรามอบให้ในทุกแก้ว เราคัดสรรน้ำนมโคสดแท้จากฟาร์มเกษตรกรไทย นำมาตุ๋นด้วยอุณหภูมิที่พอเหมาะจนหอมละมุน จับคู่กับขนมปังกะโหลกเนื้อนุ่มปิ้งบนเตาถ่านหอมกรุ่น และสังขยาใบเตยคั้นสดที่กวนเองใหม่ทุกวัน
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div class="flex items-start gap-3 bg-milk-cream p-4 rounded-2xl border border-pastel-pink">
+                                <div class="bg-pastel-pink p-2.5 rounded-xl text-choco shrink-0">
+                                    <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-choco text-base">ใส่ใจทุกขั้นตอน</h4>
+                                    <p class="text-xs text-caramel mt-0.5">ไม่ใส่วัตถุกันเสีย ไม่แต่งกลิ่นสังเคราะห์ ปลอดภัยสำหรับทุกวัย</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 bg-milk-cream p-4 rounded-2xl border border-pastel-blue">
+                                <div class="bg-pastel-blue p-2.5 rounded-xl text-choco shrink-0">
+                                    <i data-lucide="sparkles" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-choco text-base">บรรยากาศสุดคิวท์</h4>
+                                    <p class="text-xs text-caramel mt-0.5">มุมถ่ายรูปน่ารักๆ โทนสีพาสเทลอบอุ่น พร้อมปลั๊กไฟและ Wi-Fi ฟรี</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ข้อมูลติดต่อ เวลาเปิด-ปิด แผนที่จำลอง และฟอร์มจองโต๊ะ -->
+    <section id="contact" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <span class="inline-block bg-pastel-blue/60 text-choco font-semibold px-4 py-1 rounded-full text-sm">Visit & Reserve</span>
+                <h2 class="font-cute text-3xl sm:text-4xl font-bold text-choco">แวะมาหาน้องปิ่นที่ร้านสิ!</h2>
+                <p class="text-caramel">สำรองที่นั่งล่วงหน้า หรือเช็กเส้นทางมาร้าน Pin Milk Café ได้ง่ายๆ ด้านล่างนี้เลย</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                
+                <!-- ข้อมูลร้าน & แผนที่จำลองน่ารักๆ (ซ้าย) -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="bg-milk-cream p-6 sm:p-8 rounded-[2rem] border-2 border-pastel-pink/60 space-y-6">
+                        <h3 class="font-cute text-2xl font-bold text-choco flex items-center gap-2">
+                            <i data-lucide="store" class="w-6 h-6 text-pastel-pink-dark"></i>
+                            ข้อมูลติดต่อ & เวลาเปิดให้บริการ
+                        </h3>
+
+                        <div class="space-y-4 text-caramel">
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-pastel-pink-dark shrink-0 mt-1"></i>
+                                <div>
+                                    <p class="font-semibold text-choco">ที่ตั้งร้าน</p>
+                                    <p class="text-sm">123/45 ซอยละมุน 8 ถนนพาสเทล แขวงสุขใจ เขตปทุมวัน กรุงเทพฯ 10330 (มีที่จอดรถหน้าร้าน)</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="clock" class="w-5 h-5 text-pastel-blue-dark shrink-0 mt-1"></i>
+                                <div>
+                                    <p class="font-semibold text-choco">เวลาเปิด-ปิด</p>
+                                    <p class="text-sm">เปิดทุกวัน: 10:00 น. – 22:00 น. (ครัวปิด 21:30 น.)</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="phone-call" class="w-5 h-5 text-caramel-light shrink-0 mt-1"></i>
+                                <div>
+                                    <p class="font-semibold text-choco">ติดต่อสอบถาม</p>
+                                    <p class="text-sm">โทร: 089-123-4567 | Line OA: @pinmilkcafe</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- แผนที่จำลองสไตล์การ์ตูนน่ารัก (Interactive Map Illustration) -->
+                        <div class="relative bg-pastel-blue/30 rounded-2xl p-4 border-2 border-white shadow-inner overflow-hidden">
+                            <svg class="w-full h-48 rounded-xl" viewBox="0 0 400 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- พื้นหญ้าพาสเทล -->
+                                <rect width="400" height="180" rx="12" fill="#E8F6EF"/>
+                                <!-- ถนน -->
+                                <path d="M0 110H400" stroke="#FFFFFF" stroke-width="24"/>
+                                <path d="M0 110H400" stroke="#D1D5DB" stroke-width="2" stroke-dasharray="8 8"/>
+                                <path d="M220 0V180" stroke="#FFFFFF" stroke-width="20"/>
+                                <path d="M220 0V180" stroke="#D1D5DB" stroke-width="2" stroke-dasharray="8 8"/>
+                                <!-- ต้นไม้น่ารัก -->
+                                <circle cx="60" cy="50" r="18" fill="#A8E6CF"/>
+                                <rect x="57" y="65" width="6" height="12" fill="#8C583A"/>
+                                <circle cx="340" cy="145" r="16" fill="#A8E6CF"/>
+                                <rect x="337" y="158" width="6" height="10" fill="#8C583A"/>
+                                <!-- อาคารสถานีรถไฟฟ้า -->
+                                <rect x="40" y="130" width="90" height="32" rx="6" fill="#D4F1F9" stroke="#4A2E1B" stroke-width="2"/>
+                                <text x="85" y="150" font-size="10" font-weight="bold" fill="#4A2E1B" text-anchor="middle">BTS สถานีสุขใจ</text>
+                                <!-- หมุดร้าน Pin Milk Café -->
+                                <g transform="translate(245, 25)">
+                                    <rect x="0" y="25" width="110" height="50" rx="10" fill="#FFD6E0" stroke="#4A2E1B" stroke-width="2.5"/>
+                                    <text x="55" y="48" font-size="11" font-weight="bold" fill="#4A2E1B" text-anchor="middle">Pin Milk Café</text>
+                                    <text x="55" y="63" font-size="9" fill="#8C583A" text-anchor="middle">เดินจาก BTS 3 นาที</text>
+                                    <!-- ไอคอนหมุดเด้งๆ -->
+                                    <circle cx="55" cy="12" r="10" fill="#FF9EB5" stroke="#4A2E1B" stroke-width="2"/>
+                                    <circle cx="55" cy="12" r="3.5" fill="#FFFFFF"/>
+                                </g>
+                            </svg>
+                            <div class="mt-2 flex justify-between items-center text-xs text-caramel px-1">
+                                <span>📍 พิกัด: ซอยละมุน 8 (ใกล้ BTS สถานีสุขใจ)</span>
+                                <button onclick="copyAddress()" class="text-choco font-semibold underline hover:text-pastel-pink-dark flex items-center gap-1">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> คัดลอกที่อยู่
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ฟอร์มจองโต๊ะล่วงหน้า (ขวา) -->
+                <div class="lg:col-span-6">
+                    <form id="booking-form" onsubmit="handleBooking(event)" class="bg-milk-latte p-6 sm:p-8 rounded-[2rem] border-2 border-pastel-blue space-y-5 shadow-sm">
+                        <h3 class="font-cute text-2xl font-bold text-choco flex items-center gap-2">
+                            <i data-lucide="calendar-check" class="w-6 h-6 text-pastel-blue-dark"></i>
+                            ฟอร์มจองโต๊ะล่วงหน้า
+                        </h3>
+                        <p class="text-sm text-caramel">กรอกข้อมูลเพื่อสำรองมุมโปรดของคุณ น้องปิ่นจะจัดเตรียมโต๊ะและน้ำเปล่าเย็นๆ ไว้รอต้อนรับครับ</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-choco mb-1">ชื่อผู้จอง *</label>
+                                <input type="text" id="book-name" required placeholder="เช่น น้องมิลค์" class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-transparent focus:border-pastel-pink-dark outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-choco mb-1">เบอร์โทรศัพท์ *</label>
+                                <input type="tel" id="book-phone" required placeholder="08X-XXX-XXXX" class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-transparent focus:border-pastel-pink-dark outline-none transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-choco mb-1">วันที่ *</label>
+                                <input type="date" id="book-date" required class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-transparent focus:border-pastel-pink-dark outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-choco mb-1">เวลา *</label>
+                                <input type="time" id="book-time" required value="14:00" class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-transparent focus:border-pastel-pink-dark outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-choco mb-1">จำนวนท่าน *</label>
+                                <select id="book-guests" class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-transparent focus:border-pastel-pink-dark outline-none transition-colors">
+                                    <option value="1-2 ท่าน">1 - 2 ท่าน</option>
+                                    <option value="3-4 ท่าน" selected>3 - 4 ท่าน</option>
+                                    <option value="5-6 ท่าน">5 - 6 ท่าน</option>
+                                    <option value="มากกว่า 6 ท่าน">มากกว่า 6 ท่าน</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-choco mb-1">โซนที่นั่งที่ต้องการ / หมายเหตุเพิ่มเติม</label>
+                            <textarea id="book-note" rows="2" placeholder="เช่น ขอโต๊ะริมหน้าต่างใกล้ตุ๊กตาน้องปิ่น, แพ้นมวัวต้องการนมโอ๊ต" class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-transparent focus:border-pastel-pink-dark outline-none transition-colors"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-pastel-pink-dark hover:bg-choco text-white font-semibold py-4 rounded-full shadow-md transition-all active:scale-95 text-lg flex items-center justify-center gap-2">
+                            <span>ยืนยันการจองโต๊ะ</span>
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-choco text-milk-cream py-12 border-t-4 border-pastel-pink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-pastel-pink rounded-xl flex items-center justify-center text-choco font-cute font-bold text-xl">
+                        P
+                    </div>
+                    <div>
+                        <span class="font-cute font-bold text-xl block">Pin Milk Café</span>
+                        <span class="text-xs text-milk-latte/70">ความสุขละมุนในทุกแก้ว • ปิ่น มิลค์ คาเฟ่</span>
+                    </div>
+                </div>
+
+                <div class="flex gap-6 text-sm text-milk-latte/80">
+                    <a href="#home" class="hover:text-pastel-pink transition-colors">หน้าแรก</a>
+                    <a href="#menu" class="hover:text-pastel-pink transition-colors">เมนู</a>
+                    <a href="#story" class="hover:text-pastel-pink transition-colors">เรื่องราว</a>
+                    <a href="#contact" class="hover:text-pastel-pink transition-colors">ติดต่อเรา</a>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <a href="#contact" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/10 hover:bg-pastel-pink hover:text-choco flex items-center justify-center transition-colors">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#contact" aria-label="Facebook" class="w-10 h-10 rounded-full bg-white/10 hover:bg-pastel-blue hover:text-choco flex items-center justify-center transition-colors">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-white/10 text-center text-xs text-milk-latte/60">
+                © 2026 Pin Milk Café (ปิ่น มิลค์ คาเฟ่). All rights reserved. Designed with love & fresh milk.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Drawer ตะกร้าสินค้า (Slide-over Cart) -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-choco/40 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-milk-cream z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col border-l-4 border-pastel-pink">
+        <!-- หัวตะกร้า -->
+        <div class="p-6 bg-white border-b-2 border-milk-latte flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">🛍️</span>
+                <h3 class="font-cute text-xl font-bold text-choco">ตะกร้าความอร่อย</h3>
+            </div>
+            <button onclick="toggleCart()" class="p-2 rounded-full bg-milk-latte hover:bg-pastel-pink text-choco transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- รายการสินค้าในตะกร้า -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- แสดงเมื่อตะกร้าว่าง -->
+            <div id="empty-cart-msg" class="text-center py-16 space-y-3">
+                <div class="text-6xl">🥛</div>
+                <p class="font-cute text-lg font-bold text-choco">ตะกร้ายังว่างอยู่เลยฮะ</p>
+                <p class="text-sm text-caramel">ลองเลือกนมสดหรือขนมปังปิ้งหอมๆ สักเมนูสิครับ!</p>
+            </div>
+        </div>
+
+        <!-- สรุปยอดและปุ่มสั่งซื้อ -->
+        <div id="cart-footer" class="p-6 bg-white border-t-2 border-milk-latte space-y-4 hidden">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-caramel">
+                    <span>จำนวนทั้งหมด</span>
+                    <span id="cart-total-qty" class="font-semibold text-choco">0 รายการ</span>
+                </div>
+                <div class="flex justify-between text-lg font-bold text-choco pt-2 border-t border-dashed border-caramel/20">
+                    <span>ยอดรวมสุทธิ</span>
+                    <span id="cart-total-price" class="font-cute text-2xl text-pastel-pink-dark">฿0</span>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-medium text-caramel mb-1">รูปแบบการรับสินค้า</label>
+                <select id="order-type" class="w-full px-3 py-2.5 rounded-xl bg-milk-latte text-choco text-sm font-medium outline-none">
+                    <option value="ทานที่ร้าน (Dine-in)">🏡 ทานที่ร้าน (Dine-in)</option>
+                    <option value="รับกลับบ้าน (Take-away)">🥡 สั่งล่วงหน้า / รับกลับบ้าน (Take-away)</option>
+                </select>
+            </div>
+
+            <button onclick="checkoutOrder()" class="w-full bg-choco hover:bg-caramel text-white font-semibold py-3.5 rounded-full shadow-md transition-all active:scale-95 flex items-center justify-center gap-2">
+                <span>ยืนยันรายการสั่งซื้อ</span>
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- กล่องแจ้งเตือนแบบน่ารัก (Custom Modal / Toast แทน alert()) -->
+    <div id="custom-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-choco/50 backdrop-blur-xs hidden">
+        <div class="bg-white rounded-[2rem] max-w-sm w-full p-6 sm:p-8 text-center shadow-2xl border-4 border-pastel-pink transform scale-95 transition-transform" id="modal-box">
+            <div id="modal-icon" class="w-16 h-16 mx-auto bg-pastel-pink/40 rounded-full flex items-center justify-center text-3xl mb-4">
+                🎉
+            </div>
+            <h4 id="modal-title" class="font-cute text-2xl font-bold text-choco mb-2">สำเร็จ!</h4>
+            <p id="modal-message" class="text-sm text-caramel leading-relaxed mb-6">ข้อความแจ้งเตือน</p>
+            <button onclick="closeModal()" class="w-full bg-choco hover:bg-caramel text-white font-semibold py-3 rounded-full transition-colors">
+                ตกลง
+            </button>
+        </div>
+    </div>
+
+    <!-- แถบแจ้งเตือนเล็กๆ ด้านล่าง (Toast Notification) -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-choco text-white px-6 py-3 rounded-full shadow-lg flex items-center gap-2 text-sm font-medium opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        <span>🥛</span>
+        <span id="toast-text">เพิ่มลงตะกร้าแล้ว!</span>
+    </div>
+
+    <script>
+        // ข้อมูลรายการเมนูของร้าน Pin Milk Café
+        const menuItems = [
+            {
+                id: 1,
+                name: "นมสดปั่นคาราเมลซิกเนเจอร์",
+                engName: "Pin Caramel Milk Frappe",
+                category: "milk",
+                price: 65,
+                badge: "ขายดีอันดับ 1",
+                badgeColor: "bg-pastel-pink text-choco",
+                emoji: "🥤",
+                bgGradient: "from-amber-100 to-orange-50",
+                desc: "นมโคแท้ปั่นเนื้อเนียนละเอียด ราดซอสคาราเมลโฮมเมดเคี่ยวเองหอมกรุ่น"
+            },
+            {
+                id: 2,
+                name: "ขนมปังปิ้งสังขยาใบเตย",
+                engName: "Pandan Custard Charcoal Toast",
+                category: "toast",
+                price: 45,
+                badge: "แนะนำ",
+                badgeColor: "bg-pastel-blue text-choco",
+                emoji: "🍞",
+                bgGradient: "from-emerald-100 to-teal-50",
+                desc: "ขนมปังกะโหลกปิ้งเตาถ่านกรอบนอกนุ่มใน ราดสังขยาใบเตยคั้นสดหวานละมุน"
+            },
+            {
+                id: 3,
+                name: "บิงซูนมสดสตรอว์เบอร์รี",
+                engName: "Strawberry Fresh Milk Bingsu",
+                category: "dessert",
+                price: 129,
+                badge: "สุดคิวท์",
+                badgeColor: "bg-pastel-pink text-choco",
+                emoji: "🍧",
+                bgGradient: "from-pink-100 to-rose-50",
+                desc: "เกล็ดน้ำแข็งนมสดปุยหิมะนุ่มละลายในปาก ท็อปด้วยสตรอว์เบอร์รีสดและครีมชีส"
+            },
+            {
+                id: 4,
+                name: "นมสดตุ๋นน้ำผึ้งดอกไม้ป่า",
+                engName: "Warm Honey Steamed Milk",
+                category: "milk",
+                price: 55,
+                badge: "อบอุ่น",
+                badgeColor: "bg-milk-latte text-choco",
+                emoji: "🥛",
+                bgGradient: "from-yellow-100 to-amber-50",
+                desc: "นมสดร้อนตุ๋นจนหอมมัน ผสมน้ำผึ้งแท้ 100% ดื่มแล้วผ่อนคลายสบายท้อง"
+            },
+            {
+                id: 5,
+                name: "ปังปิ้งเนยนมน้ำตาลกรอบ",
+                engName: "Classic Butter & Sugar Toast",
+                category: "toast",
+                price: 35,
+                badge: "คลาสสิก",
+                badgeColor: "bg-milk-latte text-choco",
+                emoji: "🧈",
+                bgGradient: "from-orange-100 to-yellow-50",
+                desc: "เมนูยอดฮิตตลอดกาล ทาเนยสดแท้ฉ่ำๆ โรยน้ำตาลทรายแดงและนมข้นหวาน"
+            },
+            {
+                id: 6,
+                name: "นมชมพูพาสเทลไข่มุกป๊อป",
+                engName: "Pastel Pink Milk with Pop Boba",
+                category: "milk",
+                price: 60,
+                badge: "น้องปิ่นชอบ",
+                badgeColor: "bg-pastel-pink text-choco",
+                emoji: "🌸",
+                bgGradient: "from-pink-100 to-purple-50",
+                desc: "นมสดผสมน้ำหวานสละสูตรพิเศษ สีชมพูพาสเทลสดใส เคี้ยวเพลินกับไข่มุกป๊อป"
+            },
+            {
+                id: 7,
+                name: "โทสต์ภูเขาไฟโอวัลตินครั้นช์",
+                engName: "Volcano Malt Crunch Toast",
+                category: "toast",
+                price: 75,
+                badge: "เข้มข้น",
+                badgeColor: "bg-pastel-blue text-choco",
+                emoji: "🏔️",
+                bgGradient: "from-stone-200 to-amber-100",
+                desc: "ขนมปังก้อนโตอบเนย โรยผงมอลต์และเฟลกกรุบกรอบพูนๆ พร้อมวิปครีมนมสด"
+            },
+            {
+                id: 8,
+                name: "พุดดิ้งนมสดคาราเมลเด้งดึ๋ง",
+                engName: "Jiggly Fresh Milk Pudding",
+                category: "dessert",
+                price: 50,
+                badge: "โฮมเมด",
+                badgeColor: "bg-pastel-blue text-choco",
+                emoji: "🍮",
+                bgGradient: "from-amber-50 to-yellow-100",
+                desc: "พุดดิ้งนมสดเนื้อเนียนเด้ง หอมกลิ่นวานิลลาฝักแท้ ทานคู่ซอสคาราเมลขมนิดๆ"
+            }
+        ];
+
+        // สถานะตะกร้าสินค้า
+        let cart = [];
+
+        // เริ่มต้นทำงานเมื่อโหลดหน้าเว็บเสร็จ
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderMenu('all');
+            
+            // ตั้งค่าวันที่เริ่มต้นในฟอร์มจองโต๊ะเป็นวันนี้
+            const dateInput = document.getElementById('book-date');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.value = today;
+                dateInput.min = today;
+            }
+        });
+
+        // ฟังก์ชันแสดงรายการเมนูตามหมวดหมู่
+        function renderMenu(category) {
+            const grid = document.getElementById('menu-grid');
+            const filtered = category === 'all' 
+                ? menuItems 
+                : menuItems.filter(item => item.category === category);
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-milk-cream rounded-[2rem] p-5 border-2 border-milk-latte hover:border-pastel-pink transition-all duration-300 hover:-translate-y-1.5 shadow-sm hover:shadow-md flex flex-col justify-between group">
+                    <div>
+                        <!-- พื้นที่ภาพประกอบเมนู -->
+                        <div class="relative h-44 rounded-[1.5rem] bg-gradient-to-br ${item.bgGradient} flex items-center justify-center mb-4 overflow-hidden">
+                            <span class="text-7xl group-hover:scale-110 transition-transform duration-300 select-none">${item.emoji}</span>
+                            ${item.badge ? `<span class="absolute top-3 left-3 ${item.badgeColor} text-xs font-bold px-3 py-1 rounded-full shadow-xs">${item.badge}</span>` : ''}
+                        </div>
+
+                        <!-- ชื่อและรายละเอียด -->
+                        <div class="space-y-1">
+                            <p class="text-[11px] font-medium text-caramel-light uppercase tracking-wider">${item.engName}</p>
+                            <h3 class="font-cute font-bold text-lg text-choco leading-snug">${item.name}</h3>
+                            <p class="text-xs text-caramel line-clamp-2 pt-1 leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+
+                    <!-- ราคาและปุ่มเพิ่มลงตะกร้า -->
+                    <div class="flex items-center justify-between pt-5 mt-4 border-t border-dashed border-caramel/20">
+                        <div>
+                            <span class="text-xs text-caramel block">ราคา</span>
+                            <span class="font-cute font-bold text-xl text-choco">฿${item.price}</span>
+                        </div>
+                        <button onclick="addToCart(${item.id})" class="bg-pastel-pink hover:bg-choco text-choco hover:text-white font-semibold px-4 py-2.5 rounded-full text-sm transition-all flex items-center gap-1.5 active:scale-95 shadow-xs">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            <span>เพิ่มลงตะกร้า</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // ฟังก์ชันเปลี่ยนปุ่มหมวดหมู่
+        function filterMenu(category) {
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.classList.remove('bg-milk-latte', 'text-choco');
+                    btn.classList.add('bg-choco', 'text-white');
+                } else {
+                    btn.classList.remove('bg-choco', 'text-white');
+                    btn.classList.add('bg-milk-latte', 'text-choco');
+                }
+            });
+            renderMenu(category);
+        }
+
+        // เพิ่มสินค้าลงตะกร้า
+        function addToCart(id) {
+            const product = menuItems.find(item => item.id === id);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`เพิ่ม "${product.name}" ลงตะกร้าแล้ว!`);
+        }
+
+        // ปรับจำนวนสินค้าในตะกร้า
+        function changeQty(id, delta) {
+            const index = cart.findIndex(item => item.id === id);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        // อัปเดตการแสดงผลตะกร้าสินค้า
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+            const footer = document.getElementById('cart-footer');
+            const badge = document.getElementById('cart-badge');
+            const totalQtyEl = document.getElementById('cart-total-qty');
+            const totalPriceEl = document.getElementById('cart-total-price');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalQty;
+
+            if (cart.length === 0) {
+                container.innerHTML = '';
+                container.appendChild(emptyMsg);
+                emptyMsg.classList.remove('hidden');
+                footer.classList.add('hidden');
+                return;
+            }
+
+            emptyMsg.classList.add('hidden');
+            footer.classList.remove('hidden');
+
+            container.innerHTML = cart.map(item => `
+                <div class="bg-white p-4 rounded-2xl border border-pastel-pink/60 flex items-center justify-between gap-3 shadow-xs">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-milk-latte flex items-center justify-center text-2xl shrink-0">
+                            ${item.emoji}
+                        </div>
+                        <div>
+                            <h4 class="font-cute font-bold text-sm text-choco line-clamp-1">${item.name}</h4>
+                            <p class="text-xs text-caramel font-semibold">฿${item.price} / ชิ้น</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 bg-milk-latte px-2 py-1 rounded-full">
+                        <button onclick="changeQty(${item.id}, -1)" class="w-6 h-6 rounded-full bg-white text-choco flex items-center justify-center hover:bg-pastel-pink font-bold text-sm">-</button>
+                        <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+                        <button onclick="changeQty(${item.id}, 1)" class="w-6 h-6 rounded-full bg-white text-choco flex items-center justify-center hover:bg-pastel-pink font-bold text-sm">+</button>
+                    </div>
+                </div>
+            `).join('');
+
+            totalQtyEl.textContent = `${totalQty} รายการ`;
+            totalPriceEl.textContent = `฿${totalPrice.toLocaleString()}`;
+        }
+
+        // เปิด-ปิด Drawer ตะกร้าสินค้า
+        function toggleCart() {
+            const overlay = document.getElementById('cart-overlay');
+            const drawer = document.getElementById('cart-drawer');
+            const isClosed = drawer.classList.contains('translate-x-full');
+
+            if (isClosed) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => drawer.classList.remove('translate-x-full'), 10);
+            } else {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        // ยืนยันการสั่งซื้อจากตะกร้า
+        function checkoutOrder() {
+            if (cart.length === 0) return;
+            const orderType = document.getElementById('order-type').value;
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const orderCode = 'PIN-' + Math.floor(1000 + Math.random() * 9000);
+
+            cart = [];
+            updateCartUI();
+            toggleCart();
+
+            showModal(
+                '🎉',
+                'รับออเดอร์เรียบร้อยแล้ว!',
+                `รหัสออเดอร์ของคุณคือ <strong>#${orderCode}</strong><br>รูปแบบ: ${orderType}<br>ยอดชำระรวม: <strong>฿${totalPrice.toLocaleString()}</strong><br><br>น้องปิ่นกำลังเตรียมนมสดและขนมปังอุ่นๆ ให้แล้วครับ!`
+            );
+        }
+
+        // จัดการฟอร์มจองโต๊ะ
+        function handleBooking(e) {
+            e.preventDefault();
+            const name = document.getElementById('book-name').value;
+            const date = document.getElementById('book-date').value;
+            const time = document.getElementById('book-time').value;
+            const guests = document.getElementById('book-guests').value;
+
+            e.target.reset();
+            document.getElementById('book-date').value = new Date().toISOString().split('T')[0];
+
+            showModal(
+                '🐮',
+                'จองโต๊ะสำเร็จแล้วฮะ!',
+                `ขอบคุณคุณ <strong>${name}</strong> ที่จองโต๊ะกับ Pin Milk Café<br>📅 วันที่: ${date} เวลา ${time} น.<br>👥 จำนวน: ${guests}<br><br>แล้วพบกันที่ร้านนะครับ!`
+            );
+        }
+
+        // คัดลอกที่อยู่ร้าน (ใช้ document.execCommand เพื่อรองรับ iFrame)
+        function copyAddress() {
+            const address = "Pin Milk Café 123/45 ซอยละมุน 8 ถนนพาสเทล แขวงสุขใจ เขตปทุมวัน กรุงเทพฯ 10330";
+            const tempInput = document.createElement("textarea");
+            tempInput.value = address;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showToast("คัดลอกที่อยู่ร้านเรียบร้อยแล้ว!");
+        }
+
+        // เปิด-ปิด เมนูบนมือถือ
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // แสดง Toast แจ้งเตือนสั้นๆ
+        let toastTimeout;
+        function showToast(text) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = text;
+            
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2500);
+        }
+
+        // แสดง Modal แจ้งเตือน
+        function showModal(icon, title, htmlMessage) {
+            document.getElementById('modal-icon').textContent = icon;
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').innerHTML = htmlMessage;
+            
+            const modal = document.getElementById('custom-modal');
+            const box = document.getElementById('modal-box');
+            modal.classList.remove('hidden');
+            setTimeout(() => box.classList.remove('scale-95'), 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            const box = document.getElementById('modal-box');
+            box.classList.add('scale-95');
+            setTimeout(() => modal.classList.add('hidden'), 150);
+        }
+    </script>
+</body>
+</html>
